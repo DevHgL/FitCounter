@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --bg: #f5f6f3;
+  --surface: #ffffff;
+  --surface-2: #eef0ec;
+  --border: #e1e4dd;
+  --text: #121411;
+  --text-2: #52574f;
+  --text-3: #7c8278;
+  --accent: #12804f;
+  --accent-ink: #ffffff;
+  --accent-soft: #dff3e8;
+  --danger: #c6362f;
+  --warn: #b26a00;
+  /* séries dos gráficos (paleta categórica validada, slots 1–3) */
+  --series-1: #2a78d6;
+  --series-2: #eb6834;
+  --series-3: #1baf7a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #111310;
+    --surface: #1a1c19;
+    --surface-2: #232622;
+    --border: #2e322c;
+    --text: #f0f1ec;
+    --text-2: #c0c4ba;
+    --text-3: #8d9288;
+    --accent: #34b37a;
+    --accent-ink: #08120d;
+    --accent-soft: #163626;
+    --danger: #ec6b63;
+    --warn: #e0a243;
+    --series-1: #3987e5;
+    --series-2: #d95926;
+    --series-3: #199e70;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-text: var(--text);
+  --color-text-2: var(--text-2);
+  --color-text-3: var(--text-3);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-danger: var(--danger);
+  --color-warn: var(--warn);
+  --color-protein: var(--series-1);
+  --color-carbs: var(--series-2);
+  --color-fat: var(--series-3);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+@utility card {
+  @apply rounded-2xl border border-border bg-surface p-4;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-accent text-accent-ink hover:opacity-90;
+}
+@utility btn-ghost {
+  @apply btn border border-border bg-surface text-text hover:bg-surface-2;
+}
+@utility input {
+  @apply w-full rounded-xl border border-border bg-surface px-3 py-2.5 text-sm text-text outline-none placeholder:text-text-3 focus:border-accent focus:ring-2 focus:ring-accent/25;
+}
+@utility label {
+  @apply mb-1.5 block text-sm font-medium text-text-2;
+}
